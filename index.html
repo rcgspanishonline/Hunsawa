@@ -22,7 +22,8 @@
             line-height: 1.6;
         }
 
-        /* Barra superior fija con verde bosque y acento ámbar dorado */
+        /* BARRA SUPERIOR ORIGINAL */
+
         header {
             background-color: #1f4237;
             color: #ffffff;
@@ -69,6 +70,12 @@
             flex-wrap: wrap;
         }
 
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
         nav a.nav-link,
         nav button.nav-link {
             background: transparent;
@@ -81,7 +88,9 @@
             padding: 8px 14px;
             border-radius: 999px;
             cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+            transition: background-color 0.2s ease,
+                        color 0.2s ease,
+                        transform 0.2s ease;
         }
 
         nav a.nav-link:hover,
@@ -106,7 +115,8 @@
             margin-left: 8px;
             cursor: pointer;
             box-shadow: 0 4px 14px rgba(217, 119, 6, 0.38);
-            transition: transform 0.2s ease, background-color 0.2s ease;
+            transition: transform 0.2s ease,
+                        background-color 0.2s ease;
         }
 
         .carrito-top:hover {
@@ -114,17 +124,60 @@
             transform: translateY(-1px);
         }
 
-        /* Espacio por la barra fija */
+        /* NUEVO MENÚ HAMBURGUESA */
+
+        .menu-hamburguesa {
+            display: none;
+            width: 42px;
+            height: 42px;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .menu-hamburguesa span {
+            display: block;
+            width: 21px;
+            height: 2px;
+            background-color: #ffffff;
+            border-radius: 3px;
+            transition: transform 0.25s ease,
+                        opacity 0.25s ease;
+        }
+
+        .menu-hamburguesa.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .menu-hamburguesa.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-hamburguesa.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
         .contenido {
             margin-top: 96px;
         }
 
-        /* Banner de bienvenida */
+        /* BANNER */
+
         .hero {
             max-width: 960px;
             margin: 28px auto 12px auto;
             padding: 36px 28px;
-            background: linear-gradient(135deg, #ffffff 0%, #f3f7f5 100%);
+            background: linear-gradient(
+                135deg,
+                #ffffff 0%,
+                #f3f7f5 100%
+            );
             border: 1px solid #d5e2dc;
             border-radius: 20px;
             text-align: center;
@@ -162,7 +215,8 @@
             font-weight: 800;
         }
 
-        /* Cuadrícula de productos */
+        /* PRODUCTOS */
+
         .productos {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -170,28 +224,6 @@
             padding: 18px 20px 40px 20px;
             max-width: 920px;
             margin: 0 auto;
-        }
-
-        @media (max-width: 680px) {
-            header {
-                padding: 14px 16px;
-            }
-
-            header h1 {
-                font-size: 21px;
-            }
-
-            .contenido {
-                margin-top: 112px;
-            }
-
-            .hero-tag {
-                font-size: 40px;
-            }
-
-            .productos {
-                grid-template-columns: 1fr;
-            }
         }
 
         .producto {
@@ -204,7 +236,9 @@
             flex-direction: column;
             justify-content: space-between;
             box-shadow: 0 8px 20px rgba(30, 41, 59, 0.05);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease,
+                        border-color 0.25s ease;
         }
 
         .producto:hover {
@@ -285,7 +319,8 @@
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            transition: background-color 0.2s ease, transform 0.2s ease;
+            transition: background-color 0.2s ease,
+                        transform 0.2s ease;
         }
 
         .btn-agregar:hover {
@@ -293,7 +328,8 @@
             transform: translateY(-1px);
         }
 
-        /* Modales (Carrito, Detalle de Producto, Quiénes somos y Contacto) */
+        /* MODALES */
+
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -373,7 +409,8 @@
             margin-top: 12px;
         }
 
-        /* Carrusel deslizable de fotos en el modal */
+        /* GALERÍA */
+
         .gallery-slider {
             position: relative;
             width: 100%;
@@ -423,7 +460,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background-color 0.2s ease, transform 0.2s ease;
+            transition: background-color 0.2s ease,
+                        transform 0.2s ease;
             z-index: 2;
         }
 
@@ -504,12 +542,6 @@
             margin-bottom: 16px;
         }
 
-        @media (max-width: 500px) {
-            .ficha-tecnica {
-                grid-template-columns: 1fr;
-            }
-        }
-
         .ficha-box {
             background-color: #ffffff;
             border: 1px solid #e7e0d6;
@@ -553,6 +585,8 @@
             color: #475569;
             font-style: italic;
         }
+
+        /* CARRITO */
 
         .cart-empty {
             text-align: center;
@@ -668,7 +702,8 @@
             color: #ffffff;
         }
 
-        /* Formulario de contacto en modal */
+        /* CONTACTO */
+
         .contacto-form-group {
             margin-bottom: 12px;
         }
@@ -706,7 +741,6 @@
             margin-top: 8px;
         }
 
-        /* Botón flotante de contacto abajo a la derecha */
         .btn-contacto-flotante {
             position: fixed;
             bottom: 22px;
@@ -725,13 +759,16 @@
             font-weight: 700;
             cursor: pointer;
             box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
-            transition: transform 0.2s ease, background-color 0.2s ease;
+            transition: transform 0.2s ease,
+                        background-color 0.2s ease;
         }
 
         .btn-contacto-flotante:hover {
             background-color: #b45309;
             transform: translateY(-2px);
         }
+
+        /* PIE DE PÁGINA */
 
         footer {
             background-color: #1f4237;
@@ -761,7 +798,9 @@
             align-items: center;
             justify-content: center;
             text-decoration: none;
-            transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+            transition: background-color 0.2s ease,
+                        transform 0.2s ease,
+                        border-color 0.2s ease;
         }
 
         .social-circle:hover {
@@ -782,312 +821,853 @@
             color: #e2ecea;
             margin: 0;
         }
+
+        /* DISEÑO PARA CELULARES */
+
+        @media (max-width: 680px) {
+
+            header {
+                padding: 14px 16px;
+                flex-wrap: nowrap;
+                min-height: 75px;
+            }
+
+            .brand {
+                flex-shrink: 1;
+                min-width: 0;
+            }
+
+            header h1 {
+                font-size: 21px;
+            }
+
+            .brand span {
+                font-size: 9px;
+                white-space: nowrap;
+            }
+
+            nav {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: nowrap;
+            }
+
+            .carrito-top {
+                margin-left: 0;
+                padding: 9px 12px;
+                flex-shrink: 0;
+            }
+
+            .menu-hamburguesa {
+                display: flex;
+                flex-shrink: 0;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: #1f4237;
+                border-bottom: 3px solid #d97706;
+                padding: 12px 16px 18px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links .nav-link {
+                display: block;
+                width: 100%;
+                text-align: left;
+                padding: 12px 16px;
+                border-radius: 10px;
+                font-size: 14px;
+            }
+
+            .contenido {
+                margin-top: 96px;
+            }
+
+            .hero-tag {
+                font-size: 40px;
+            }
+
+            .productos {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .ficha-tecnica {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 360px) {
+            header {
+                padding: 12px 10px;
+                gap: 8px;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+
+            .brand span {
+                font-size: 8px;
+            }
+
+            nav {
+                gap: 5px;
+            }
+
+            .carrito-top {
+                padding: 8px 10px;
+            }
+
+            .menu-hamburguesa {
+                width: 38px;
+                height: 38px;
+            }
+        }
+
     </style>
 </head>
+
 <body>
 
+<!-- BARRA DE NAVEGACIÓN -->
+
 <header>
+
     <div class="brand">
         <h1>HUNSAWA</h1>
         <span>Artesanías Colombianas</span>
     </div>
+
     <nav aria-label="Navegación principal">
-        <button type="button" class="nav-link" onclick="abrirQuienesSomos()">Quiénes somos</button>
-        <a class="nav-link" href="#">Iniciar sesión</a>
-        <button type="button" class="carrito-top" onclick="abrirCarrito()" aria-label="Abrir carrito de compras">
+
+        <div class="nav-links" id="nav-links">
+
+            <button
+                type="button"
+                class="nav-link"
+                onclick="abrirQuienesSomos(); cerrarMenuMovil();">
+                Quiénes somos
+            </button>
+
+            <a
+                class="nav-link"
+                href="#"
+                onclick="cerrarMenuMovil()">
+                Iniciar sesión
+            </a>
+
+        </div>
+
+        <button
+            type="button"
+            class="carrito-top"
+            onclick="abrirCarrito()"
+            aria-label="Abrir carrito de compras">
             🛒 <span id="cart-count">0</span>
         </button>
+
+        <button
+            type="button"
+            class="menu-hamburguesa"
+            id="menu-hamburguesa"
+            aria-label="Abrir menú"
+            aria-controls="nav-links"
+            aria-expanded="false"
+            onclick="alternarMenuMovil()">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
     </nav>
+
 </header>
 
+<!-- CONTENIDO -->
+
 <div class="contenido">
+
     <section class="hero">
-        <span class="hero-tag">Hecho a mano · Tradición y diseño</span>
-        <p>Descubre creaciones artesanales elaboradas con dedicación, texturas naturales y detalles pensados para tu hogar o regalo especial.</p>
+
+        <span class="hero-tag">
+            Hecho a mano · Tradición y diseño
+        </span>
+
+        <p>
+            Descubre creaciones artesanales elaboradas con dedicación,
+            texturas naturales y detalles pensados para tu hogar
+            o regalo especial.
+        </p>
+
     </section>
 
-    <h2 id="productos" class="productos-titulo">Nuestros productos</h2>
+    <h2 id="productos" class="productos-titulo">
+        Nuestros productos
+    </h2>
 
     <div class="productos" id="grid-productos"></div>
+
 </div>
 
-<!-- BOTÓN FLOTANTE DE CONTACTO ABAJO A LA DERECHA -->
-<button type="button" class="btn-contacto-flotante" onclick="abrirContacto()" aria-label="Abrir formulario de contacto">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<!-- BOTÓN FLOTANTE DE CONTACTO -->
+
+<button
+    type="button"
+    class="btn-contacto-flotante"
+    onclick="abrirContacto()"
+    aria-label="Abrir formulario de contacto">
+
+    <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true">
+
         <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+
     </svg>
+
     <span>Contacto</span>
+
 </button>
 
 <!-- MODAL QUIÉNES SOMOS -->
-<div id="about-modal-backdrop" class="modal-backdrop" onclick="cerrarQuienesSomosFondo(event)">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+
+<div
+    id="about-modal-backdrop"
+    class="modal-backdrop"
+    onclick="cerrarQuienesSomosFondo(event)">
+
+    <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="about-modal-title">
+
         <div class="modal-header">
-            <h3 id="about-modal-title">Quiénes somos</h3>
-            <button type="button" class="btn-cerrar-modal" onclick="cerrarQuienesSomos()" aria-label="Cerrar Quiénes somos">✕</button>
+
+            <h3 id="about-modal-title">
+                Quiénes somos
+            </h3>
+
+            <button
+                type="button"
+                class="btn-cerrar-modal"
+                onclick="cerrarQuienesSomos()"
+                aria-label="Cerrar Quiénes somos">
+                ✕
+            </button>
+
         </div>
+
         <div class="modal-body">
-            <p class="quienes-parrafo">En <strong>HUNSAWA</strong> conectamos el saber ancestral de maestros artesanos colombianos con hogares que valoran la autenticidad, los materiales nobles y el trabajo hecho sin prisa.</p>
-            <p class="quienes-parrafo">Cada cesta, cerámica y textil nace de procesos responsables con el entorno y con comercio justo para las comunidades creadoras.</p>
+
+            <p class="quienes-parrafo">
+                En <strong>HUNSAWA</strong> conectamos el saber ancestral
+                de maestros artesanos colombianos con hogares que valoran
+                la autenticidad, los materiales nobles y el trabajo
+                hecho sin prisa.
+            </p>
+
+            <p class="quienes-parrafo">
+                Cada cesta, cerámica y textil nace de procesos responsables
+                con el entorno y con comercio justo para las comunidades
+                creadoras.
+            </p>
+
             <div class="quienes-pilares">
+
                 <div class="ficha-box">
-                    <span class="ficha-label">Origen colombiano</span>
-                    <span class="ficha-valor">Piezas únicas elaboradas en talleres locales con fibras, arcillas y algodones naturales.</span>
+                    <span class="ficha-label">
+                        Origen colombiano
+                    </span>
+
+                    <span class="ficha-valor">
+                        Piezas únicas elaboradas en talleres locales
+                        con fibras, arcillas y algodones naturales.
+                    </span>
                 </div>
+
                 <div class="ficha-box">
-                    <span class="ficha-label">Hecho a mano</span>
-                    <span class="ficha-valor">Cada pieza conserva la huella única del artesano que la tejió o modeló.</span>
+                    <span class="ficha-label">
+                        Hecho a mano
+                    </span>
+
+                    <span class="ficha-valor">
+                        Cada pieza conserva la huella única del artesano
+                        que la tejió o modeló.
+                    </span>
                 </div>
+
             </div>
+
         </div>
+
         <div class="modal-footer">
-            <span class="cart-total-label">HUNSAWA · Artesanías Colombianas</span>
-            <button type="button" class="btn-vaciar" onclick="cerrarQuienesSomos()">Cerrar</button>
+
+            <span class="cart-total-label">
+                HUNSAWA · Artesanías Colombianas
+            </span>
+
+            <button
+                type="button"
+                class="btn-vaciar"
+                onclick="cerrarQuienesSomos()">
+                Cerrar
+            </button>
+
         </div>
+
     </div>
+
 </div>
 
-<!-- MODAL DE CONTACTO -->
-<div id="contact-modal-backdrop" class="modal-backdrop" onclick="cerrarContactoFondo(event)">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+<!-- MODAL CONTACTO -->
+
+<div
+    id="contact-modal-backdrop"
+    class="modal-backdrop"
+    onclick="cerrarContactoFondo(event)">
+
+    <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-modal-title">
+
         <div class="modal-header">
-            <h3 id="contact-modal-title">Contacto HUNSAWA</h3>
-            <button type="button" class="btn-cerrar-modal" onclick="cerrarContacto()" aria-label="Cerrar contacto">✕</button>
+
+            <h3 id="contact-modal-title">
+                Contacto HUNSAWA
+            </h3>
+
+            <button
+                type="button"
+                class="btn-cerrar-modal"
+                onclick="cerrarContacto()"
+                aria-label="Cerrar contacto">
+                ✕
+            </button>
+
         </div>
-        <form id="contacto-form" class="modal-body" onsubmit="enviarContacto(event)">
+
+        <form
+            id="contacto-form"
+            class="modal-body"
+            onsubmit="enviarContacto(event)">
+
             <div class="contacto-form-group">
-                <label for="contacto-nombre">Nombre</label>
-                <input type="text" id="contacto-nombre" name="nombre" placeholder="Tu nombre" required>
+
+                <label for="contacto-nombre">
+                    Nombre
+                </label>
+
+                <input
+                    type="text"
+                    id="contacto-nombre"
+                    name="nombre"
+                    placeholder="Tu nombre"
+                    required>
+
             </div>
+
             <div class="contacto-form-group">
-                <label for="contacto-correo">Correo electrónico</label>
-                <input type="email" id="contacto-correo" name="correo" placeholder="tucorreo@ejemplo.com" required>
+
+                <label for="contacto-correo">
+                    Correo electrónico
+                </label>
+
+                <input
+                    type="email"
+                    id="contacto-correo"
+                    name="correo"
+                    placeholder="tucorreo@ejemplo.com"
+                    required>
+
             </div>
+
             <div class="contacto-form-group">
-                <label for="contacto-mensaje">Mensaje</label>
-                <textarea id="contacto-mensaje" name="mensaje" rows="4" placeholder="Cuéntanos qué pieza te interesa o si necesitas un pedido especial..." required></textarea>
+
+                <label for="contacto-mensaje">
+                    Mensaje
+                </label>
+
+                <textarea
+                    id="contacto-mensaje"
+                    name="mensaje"
+                    rows="4"
+                    placeholder="Cuéntanos qué pieza te interesa o si necesitas un pedido especial..."
+                    required></textarea>
+
             </div>
-            <button type="submit" class="btn-agregar">Enviar mensaje</button>
-            <div id="contacto-estado" class="contacto-estado" aria-live="polite"></div>
+
+            <button
+                type="submit"
+                class="btn-agregar">
+                Enviar mensaje
+            </button>
+
+            <div
+                id="contacto-estado"
+                class="contacto-estado"
+                aria-live="polite">
+            </div>
+
         </form>
+
         <div class="modal-footer">
-            <span class="cart-total-label">Correo directo: contacto@hunsawa.com</span>
-            <button type="button" class="btn-vaciar" onclick="cerrarContacto()">Cerrar</button>
+
+            <span class="cart-total-label">
+                Correo directo: contacto@hunsawa.com
+            </span>
+
+            <button
+                type="button"
+                class="btn-vaciar"
+                onclick="cerrarContacto()">
+                Cerrar
+            </button>
+
         </div>
+
     </div>
+
 </div>
 
-<!-- MODAL DE DETALLE DE PRODUCTO -->
-<div id="detail-modal-backdrop" class="modal-backdrop" onclick="cerrarDetalleFondo(event)">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-        <div class="modal-header">
-            <h3 id="detail-header-title">Detalle del Producto</h3>
-            <button type="button" class="btn-cerrar-modal" onclick="cerrarDetalle()" aria-label="Cerrar detalle">✕</button>
-        </div>
-        <div id="detail-modal-body" class="modal-body"></div>
-        <div class="modal-footer">
-            <div id="detail-footer-price" class="cart-total-amount">$0 COP</div>
-            <button type="button" id="detail-add-btn" class="btn-agregar">Agregar al carrito</button>
-        </div>
-    </div>
-</div>
+<!-- MODAL DETALLE DE PRODUCTO -->
 
-<!-- MODAL DEL CARRITO -->
-<div id="cart-modal-backdrop" class="modal-backdrop" onclick="cerrarCarritoFondo(event)">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+<div
+    id="detail-modal-backdrop"
+    class="modal-backdrop"
+    onclick="cerrarDetalleFondo(event)">
+
+    <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="detail-title">
+
         <div class="modal-header">
-            <h3 id="cart-modal-title">Tu Carrito HUNSAWA</h3>
-            <button type="button" class="btn-cerrar-modal" onclick="cerrarCarrito()" aria-label="Cerrar carrito">✕</button>
+
+            <h3 id="detail-header-title">
+                Detalle del Producto
+            </h3>
+
+            <button
+                type="button"
+                class="btn-cerrar-modal"
+                onclick="cerrarDetalle()"
+                aria-label="Cerrar detalle">
+                ✕
+            </button>
+
         </div>
-        <div id="cart-items-container" class="modal-body"></div>
+
+        <div
+            id="detail-modal-body"
+            class="modal-body">
+        </div>
+
         <div class="modal-footer">
-            <div>
-                <div class="cart-total-label">Total de la compra</div>
-                <div id="cart-total-amount" class="cart-total-amount">$0 COP</div>
+
+            <div
+                id="detail-footer-price"
+                class="cart-total-amount">
+                $0 COP
             </div>
-            <button type="button" class="btn-vaciar" onclick="vaciarCarrito()">Vaciar carrito</button>
+
+            <button
+                type="button"
+                id="detail-add-btn"
+                class="btn-agregar">
+                Agregar al carrito
+            </button>
+
         </div>
+
     </div>
+
 </div>
+
+<!-- MODAL CARRITO -->
+
+<div
+    id="cart-modal-backdrop"
+    class="modal-backdrop"
+    onclick="cerrarCarritoFondo(event)">
+
+    <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-modal-title">
+
+        <div class="modal-header">
+
+            <h3 id="cart-modal-title">
+                Tu Carrito HUNSAWA
+            </h3>
+
+            <button
+                type="button"
+                class="btn-cerrar-modal"
+                onclick="cerrarCarrito()"
+                aria-label="Cerrar carrito">
+                ✕
+            </button>
+
+        </div>
+
+        <div
+            id="cart-items-container"
+            class="modal-body">
+        </div>
+
+        <div class="modal-footer">
+
+            <div>
+
+                <div class="cart-total-label">
+                    Total de la compra
+                </div>
+
+                <div
+                    id="cart-total-amount"
+                    class="cart-total-amount">
+                    $0 COP
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="btn-vaciar"
+                onclick="vaciarCarrito()">
+                Vaciar carrito
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- REDES SOCIALES -->
 
 <footer>
+
     <div class="social" aria-label="Redes sociales">
-        <a href="https://wa.me/573000000000" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="WhatsApp" title="WhatsApp">
+
+        <a
+            href="https://wa.me/573000000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-circle"
+            aria-label="WhatsApp"
+            title="WhatsApp">
+
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.05c-.25.7-1.44 1.34-2 1.43-.53.08-1.2.12-1.94-.12-.45-.14-1.02-.33-1.75-.65-3.08-1.33-5.09-4.44-5.25-4.65-.16-.21-1.25-1.66-1.25-3.17 0-1.51.79-2.25 1.07-2.56.28-.31.61-.39.81-.39.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.76.83 2.06.98.3.15.5.23.57.35.08.13.08.73-.17 1.43z"/>
             </svg>
+
         </a>
 
-        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Facebook" title="Facebook">
+        <a
+            href="https://www.facebook.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-circle"
+            aria-label="Facebook"
+            title="Facebook">
+
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V12H8v3h2v6h3v-6h2.25l.75-3H13V9.5c0-.28.22-.5.5-.5z"/>
             </svg>
+
         </a>
 
-        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Instagram" title="Instagram">
+        <a
+            href="https://www.instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-circle"
+            aria-label="Instagram"
+            title="Instagram">
+
             <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
             </svg>
+
         </a>
 
-        <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="TikTok" title="TikTok">
+        <a
+            href="https://www.tiktok.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-circle"
+            aria-label="TikTok"
+            title="TikTok">
+
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/>
             </svg>
+
         </a>
+
     </div>
-    <p class="copy">&copy; 2026 HUNSAWA - Artesanías Colombianas</p>
+
+    <p class="copy">
+        &copy; 2026 HUNSAWA - Artesanías Colombianas
+    </p>
+
 </footer>
 
 <script>
+
+    /* PRODUCTOS ORIGINALES */
+
     const productosData = [
+
         {
             id: "cesta-tejida",
             categoria: "Cestería",
             nombre: "Cesta Tejida Geométrica",
             precio: 85000,
+
             img: "https://i.etsystatic.com/25304193/r/il/dbde67/6141128154/il_fullxfull.6141128154_ekcn.jpg",
+
             fotos: [
                 "https://i.etsystatic.com/25304193/r/il/dbde67/6141128154/il_fullxfull.6141128154_ekcn.jpg",
                 "https://images.unsplash.com/photo-1582582494705-f8ce0b0c24f0?auto=format&fit=crop&w=800&q=80",
                 "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
             ],
+
             alt: "Cesta artesanal tejida a mano",
+
             descripcion: "Cesta tejida a mano con patrones geométricos tradicionales, ideal para organizar mantas, revistas o decorar salas y estudios.",
+
             medidas: "32 cm de diámetro × 26 cm de alto",
+
             material: "Fibras naturales de iraca y palma trenzada",
+
             garantia: "6 meses por defectos de tejido artesanal",
+
             resena: "«El tejido es firme, huele a fibra natural y le dio un toque cálido inmediato a la sala.» — Camila R., Bogotá"
         },
+
         {
             id: "vasija-botanica",
             categoria: "Cerámica",
             nombre: "Vasija Botánica en Arcilla",
             precio: 64000,
+
             img: "https://assets.classbento.com.au/images/class/botanical-clay-workshop-handmade-ceramics-inspired-by-nature-perth-portrait-hd.jpg?v=1796003046",
+
             fotos: [
                 "https://assets.classbento.com.au/images/class/botanical-clay-workshop-handmade-ceramics-inspired-by-nature-perth-portrait-hd.jpg?v=1796003046",
                 "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
                 "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=80"
             ],
+
             alt: "Vasija de cerámica hecha a mano",
+
             descripcion: "Pieza modelada en arcilla con relieves botánicos inspirados en la flora andina y esmaltado suave de acabado orgánico.",
+
             medidas: "16 cm de diámetro × 22 cm de alto",
+
             material: "Arcilla gres horneada a alta temperatura",
+
             garantia: "6 meses contra fisuras estructurales de fábrica",
+
             resena: "«Cada detalle botánico se siente hecho con calma; luce preciosa incluso sin flores.» — Andrés M., Medellín"
         },
+
         {
             id: "set-tazas",
             categoria: "Hogar",
             nombre: "Set de Tazas Artesanales",
             precio: 58000,
+
             img: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=80",
+
             fotos: [
                 "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=80",
                 "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
                 "https://assets.classbento.com.au/images/class/botanical-clay-workshop-handmade-ceramics-inspired-by-nature-perth-portrait-hd.jpg?v=1796003046"
             ],
+
             alt: "Piezas artesanales de cerámica",
+
             descripcion: "Conjunto de dos tazas ergonómicas elaboradas a mano, perfectas para café de origen, infusiones o chocolate caliente.",
+
             medidas: "9 cm de diámetro × 10 cm de alto (280 ml c/u)",
+
             material: "Cerámica artesanal esmaltada libre de plomo",
+
             garantia: "6 meses por defectos en esmalte o asa",
+
             resena: "«Conservan muy bien el calor del café y el agarre es súper cómodo.» — Valentina G., Cali"
         },
+
         {
             id: "camino-mesa",
             categoria: "Textiles",
             nombre: "Camino de Mesa Tejido",
             precio: 72000,
+
             img: "https://images.unsplash.com/photo-1582582494705-f8ce0b0c24f0?auto=format&fit=crop&w=800&q=80",
+
             fotos: [
                 "https://images.unsplash.com/photo-1582582494705-f8ce0b0c24f0?auto=format&fit=crop&w=800&q=80",
                 "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
                 "https://i.etsystatic.com/25304193/r/il/dbde67/6141128154/il_fullxfull.6141128154_ekcn.jpg"
             ],
+
             alt: "Textil artesanal tejido",
+
             descripcion: "Camino de mesa en telar con textura suave y flecos rematados a mano para vestir mesas de comedor o aparadores.",
+
             medidas: "180 cm de largo × 38 cm de ancho",
+
             material: "Algodón hilado a mano y tintes naturales",
+
             garantia: "6 meses en costuras y remates de telar",
+
             resena: "«La caída del tejido y el tono natural combinan con vajillas claras y oscuras.» — Laura P., Bucaramanga"
         },
+
         {
             id: "cuenco-barro",
             categoria: "Alfarería",
             nombre: "Cuenco Rústico de Barro",
             precio: 49000,
+
             img: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
+
             fotos: [
                 "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
                 "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=80",
                 "https://assets.classbento.com.au/images/class/botanical-clay-workshop-handmade-ceramics-inspired-by-nature-perth-portrait-hd.jpg?v=1796003046"
             ],
+
             alt: "Cuenco artesanal en barro",
+
             descripcion: "Cuenco de inspiración tradicional pensado para servir snacks, frutas secas o funcionar como centro de mesa artesanal.",
+
             medidas: "21 cm de diámetro × 8.5 cm de alto",
+
             material: "Barro cocido tradicional con acabado mate",
+
             garantia: "6 meses por defectos de cocción artesanal",
+
             resena: "«Muy auténtico y sólido; lo usamos diario en la mesa.» — Mateo S., Pereira"
         },
+
         {
             id: "bolso-trenzado",
             categoria: "Accesorios",
             nombre: "Bolso Artesanal Trenzado",
             precio: 95000,
+
             img: "https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=800&q=80",
+
             fotos: [
                 "https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=800&q=80",
                 "https://i.etsystatic.com/25304193/r/il/dbde67/6141128154/il_fullxfull.6141128154_ekcn.jpg",
                 "https://images.unsplash.com/photo-1582582494705-f8ce0b0c24f0?auto=format&fit=crop&w=800&q=80"
             ],
+
             alt: "Detalle artesanal hecho a mano",
+
             descripcion: "Bolso ligero y resistente con trenzado artesanal y asas reforzadas para salidas diarias, paseos o escapadas.",
+
             medidas: "34 cm de ancho × 28 cm de alto × 11 cm de fuelle",
+
             material: "Fibras vegetales trenzadas con asa reforzada",
+
             garantia: "6 meses en costuras y uniones de asa",
+
             resena: "«Cabe todo lo necesario sin pesar y llama la atención por su trenzado.» — Juliana T., Cartagena"
         },
+
         {
             id: "mural-fibras",
             categoria: "Decoración",
             nombre: "Mural Tejido en Fibras",
             precio: 79000,
+
             img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+
             fotos: [
                 "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
                 "https://images.unsplash.com/photo-1582582494705-f8ce0b0c24f0?auto=format&fit=crop&w=800&q=80",
                 "https://i.etsystatic.com/25304193/r/il/dbde67/6141128154/il_fullxfull.6141128154_ekcn.jpg"
             ],
+
             alt: "Decoración artesanal para pared",
+
             descripcion: "Tapiz decorativo de pared con relieve textural que aporta calidez visual a habitaciones, recibidores o espacios de trabajo.",
+
             medidas: "55 cm de ancho × 75 cm de alto (incluye soporte)",
+
             material: "Fibras naturales y vara de madera tratada",
+
             garantia: "6 meses por defectos de tejido o sujeción",
+
             resena: "«Fácil de colgar y con una textura muy rica que suaviza toda la pared.» — Sofía D., Manizales"
         },
+
         {
             id: "cofre-regalo",
             categoria: "Colección",
             nombre: "Cofre Artesanal de Regalo",
             precio: 110000,
+
             img: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80",
+
             fotos: [
                 "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80",
                 "https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=800&q=80",
                 "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=80"
             ],
+
             alt: "Edición especial de artesanías",
+
             descripcion: "Edición especial curada para obsequios memorables, presentada en caja rígida con acabados artesanales y nota lista para dedicar.",
+
             medidas: "28 cm × 20 cm × 12 cm",
+
             material: "Cartón rígido forrado en papel artesanal y yute",
+
             garantia: "6 meses en estructura y cierres del cofre",
+
             resena: "«Lo regalé en un aniversario y la presentación hizo toda la diferencia.» — Diego H., Barranquilla"
         }
+
     ];
 
+    /* CARRITO Y GALERÍAS */
+
     const carrito = {};
+
     let fotoActualIndex = 0;
     let totalFotosActual = 1;
     let pointerStartX = null;
@@ -1097,31 +1677,74 @@
     }
 
     function renderProductos() {
+
         const grid = document.getElementById("grid-productos");
+
         if (!grid) return;
 
         grid.innerHTML = productosData.map(p => `
+
             <article class="producto">
+
                 <div>
-                    <button type="button" class="producto-img-btn" onclick="abrirDetalle('${p.id}')" aria-label="Ver detalles de ${p.nombre}">
+
+                    <button
+                        type="button"
+                        class="producto-img-btn"
+                        onclick="abrirDetalle('${p.id}')"
+                        aria-label="Ver detalles de ${p.nombre}">
+
                         <img src="${p.img}" alt="${p.alt}">
-                        <span class="ver-detalle-hint">Ver detalles</span>
+
+                        <span class="ver-detalle-hint">
+                            Ver detalles
+                        </span>
+
                     </button>
-                    <div class="prod-categoria">${p.categoria}</div>
-                    <h3 class="prod-nombre">${p.nombre}</h3>
-                    <div class="prod-precio">${formatoCOP(p.precio)}</div>
+
+                    <div class="prod-categoria">
+                        ${p.categoria}
+                    </div>
+
+                    <h3 class="prod-nombre">
+                        ${p.nombre}
+                    </h3>
+
+                    <div class="prod-precio">
+                        ${formatoCOP(p.precio)}
+                    </div>
+
                 </div>
-                <button type="button" class="btn-agregar" onclick="agregarAlCarrito('${p.id}', '${p.nombre.replace(/'/g, "\\'")}', ${p.precio})">Agregar al carrito</button>
+
+                <button
+                    type="button"
+                    class="btn-agregar"
+                    onclick="agregarAlCarrito(
+                        '${p.id}',
+                        '${p.nombre.replace(/'/g, "\\'")}',
+                        ${p.precio}
+                    )">
+
+                    Agregar al carrito
+
+                </button>
+
             </article>
+
         `).join("");
+
     }
 
+    /* QUIÉNES SOMOS */
+
     function abrirQuienesSomos() {
-        document.getElementById("about-modal-backdrop")?.classList.add("open");
+        document.getElementById("about-modal-backdrop")
+            ?.classList.add("open");
     }
 
     function cerrarQuienesSomos() {
-        document.getElementById("about-modal-backdrop")?.classList.remove("open");
+        document.getElementById("about-modal-backdrop")
+            ?.classList.remove("open");
     }
 
     function cerrarQuienesSomosFondo(event) {
@@ -1130,13 +1753,18 @@
         }
     }
 
+    /* CONTACTO */
+
     function abrirContacto() {
         document.getElementById("contacto-estado").textContent = "";
-        document.getElementById("contact-modal-backdrop")?.classList.add("open");
+
+        document.getElementById("contact-modal-backdrop")
+            ?.classList.add("open");
     }
 
     function cerrarContacto() {
-        document.getElementById("contact-modal-backdrop")?.classList.remove("open");
+        document.getElementById("contact-modal-backdrop")
+            ?.classList.remove("open");
     }
 
     function cerrarContactoFondo(event) {
@@ -1146,27 +1774,51 @@
     }
 
     function enviarContacto(event) {
+
         event.preventDefault();
-        const nombre = document.getElementById("contacto-nombre").value.trim();
-        document.getElementById("contacto-estado").textContent = `Gracias, ${nombre}. Tu mensaje quedó listo para enviar a contacto@hunsawa.com.`;
+
+        const nombre = document.getElementById("contacto-nombre")
+            .value.trim();
+
+        document.getElementById("contacto-estado").textContent =
+            `Gracias, ${nombre}. Tu mensaje quedó listo para enviar a contacto@hunsawa.com.`;
+
         event.target.reset();
+
     }
 
+    /* CARRUSEL */
+
     function actualizarCarrusel() {
+
         const track = document.getElementById("gallery-track");
+
         if (track) {
-            track.style.transform = `translateX(-${fotoActualIndex * 100}%)`;
+            track.style.transform =
+                `translateX(-${fotoActualIndex * 100}%)`;
         }
+
         const dots = document.querySelectorAll(".gallery-dot");
+
         dots.forEach((dot, idx) => {
-            dot.classList.toggle("active", idx === fotoActualIndex);
+            dot.classList.toggle(
+                "active",
+                idx === fotoActualIndex
+            );
         });
+
     }
 
     function moverFoto(delta) {
+
         if (totalFotosActual <= 1) return;
-        fotoActualIndex = (fotoActualIndex + delta + totalFotosActual) % totalFotosActual;
+
+        fotoActualIndex =
+            (fotoActualIndex + delta + totalFotosActual)
+            % totalFotosActual;
+
         actualizarCarrusel();
+
     }
 
     function irAFoto(index) {
@@ -1179,88 +1831,202 @@
     }
 
     function finalizarDeslizar(clientX) {
+
         if (pointerStartX === null) return;
+
         const diffX = clientX - pointerStartX;
+
         pointerStartX = null;
+
         if (Math.abs(diffX) > 40) {
+
             if (diffX < 0) {
                 moverFoto(1);
             } else {
                 moverFoto(-1);
             }
+
         }
+
     }
 
+    /* DETALLE DEL PRODUCTO */
+
     function abrirDetalle(id) {
-        const prod = productosData.find(item => item.id === id);
+
+        const prod = productosData.find(
+            item => item.id === id
+        );
+
         if (!prod) return;
 
-        const fotos = prod.fotos && prod.fotos.length ? prod.fotos : [prod.img];
+        const fotos =
+            prod.fotos && prod.fotos.length
+                ? prod.fotos
+                : [prod.img];
+
         fotoActualIndex = 0;
         totalFotosActual = fotos.length;
 
-        document.getElementById("detail-header-title").textContent = prod.nombre;
-        document.getElementById("detail-footer-price").textContent = formatoCOP(prod.precio);
+        document.getElementById("detail-header-title")
+            .textContent = prod.nombre;
+
+        document.getElementById("detail-footer-price")
+            .textContent = formatoCOP(prod.precio);
 
         const addBtn = document.getElementById("detail-add-btn");
+
         addBtn.onclick = function () {
-            agregarAlCarrito(prod.id, prod.nombre, prod.precio);
+
+            agregarAlCarrito(
+                prod.id,
+                prod.nombre,
+                prod.precio
+            );
+
             cerrarDetalle();
+
         };
 
         const slidesHtml = fotos.map((url, idx) => `
+
             <div class="gallery-slide">
-                <img src="${url}" alt="${prod.alt} - vista ${idx + 1}">
+
+                <img
+                    src="${url}"
+                    alt="${prod.alt} - vista ${idx + 1}">
+
             </div>
+
         `).join("");
 
         const dotsHtml = fotos.map((_, idx) => `
-            <button type="button" class="gallery-dot ${idx === 0 ? "active" : ""}" onclick="irAFoto(${idx})" aria-label="Foto ${idx + 1}"></button>
+
+            <button
+                type="button"
+                class="gallery-dot ${idx === 0 ? "active" : ""}"
+                onclick="irAFoto(${idx})"
+                aria-label="Foto ${idx + 1}">
+            </button>
+
         `).join("");
 
         document.getElementById("detail-modal-body").innerHTML = `
-            <div class="gallery-slider" id="gallery-slider"
-                 ontouchstart="iniciarDeslizar(event.touches[0].clientX)"
-                 ontouchend="finalizarDeslizar(event.changedTouches[0].clientX)"
-                 onmousedown="iniciarDeslizar(event.clientX)"
-                 onmouseup="finalizarDeslizar(event.clientX)">
-                <div class="gallery-track" id="gallery-track">${slidesHtml}</div>
-                <button type="button" class="gallery-arrow prev" onclick="moverFoto(-1)" aria-label="Foto anterior">‹</button>
-                <button type="button" class="gallery-arrow next" onclick="moverFoto(1)" aria-label="Foto siguiente">›</button>
-                <div class="gallery-dots">${dotsHtml}</div>
+
+            <div
+                class="gallery-slider"
+                id="gallery-slider"
+                ontouchstart="iniciarDeslizar(event.touches[0].clientX)"
+                ontouchend="finalizarDeslizar(event.changedTouches[0].clientX)"
+                onmousedown="iniciarDeslizar(event.clientX)"
+                onmouseup="finalizarDeslizar(event.clientX)">
+
+                <div class="gallery-track" id="gallery-track">
+                    ${slidesHtml}
+                </div>
+
+                <button
+                    type="button"
+                    class="gallery-arrow prev"
+                    onclick="moverFoto(-1)"
+                    aria-label="Foto anterior">
+                    ‹
+                </button>
+
+                <button
+                    type="button"
+                    class="gallery-arrow next"
+                    onclick="moverFoto(1)"
+                    aria-label="Foto siguiente">
+                    ›
+                </button>
+
+                <div class="gallery-dots">
+                    ${dotsHtml}
+                </div>
+
             </div>
 
-            <div class="detalle-categoria">${prod.categoria}</div>
-            <h4 class="detalle-titulo" id="detail-title">${prod.nombre}</h4>
-            <div class="detalle-precio">${formatoCOP(prod.precio)}</div>
-            <p class="detalle-desc">${prod.descripcion}</p>
+            <div class="detalle-categoria">
+                ${prod.categoria}
+            </div>
+
+            <h4 class="detalle-titulo" id="detail-title">
+                ${prod.nombre}
+            </h4>
+
+            <div class="detalle-precio">
+                ${formatoCOP(prod.precio)}
+            </div>
+
+            <p class="detalle-desc">
+                ${prod.descripcion}
+            </p>
 
             <div class="ficha-tecnica">
+
                 <div class="ficha-box">
-                    <span class="ficha-label">Medidas</span>
-                    <span class="ficha-valor">${prod.medidas}</span>
+
+                    <span class="ficha-label">
+                        Medidas
+                    </span>
+
+                    <span class="ficha-valor">
+                        ${prod.medidas}
+                    </span>
+
                 </div>
+
                 <div class="ficha-box">
-                    <span class="ficha-label">Material</span>
-                    <span class="ficha-valor">${prod.material}</span>
+
+                    <span class="ficha-label">
+                        Material
+                    </span>
+
+                    <span class="ficha-valor">
+                        ${prod.material}
+                    </span>
+
                 </div>
-                <div class="ficha-box" style="grid-column: 1 / -1;">
-                    <span class="ficha-label">Garantía</span>
-                    <span class="ficha-valor">${prod.garantia}</span>
+
+                <div
+                    class="ficha-box"
+                    style="grid-column: 1 / -1;">
+
+                    <span class="ficha-label">
+                        Garantía
+                    </span>
+
+                    <span class="ficha-valor">
+                        ${prod.garantia}
+                    </span>
+
                 </div>
+
             </div>
 
             <div class="resena-box">
-                <div class="resena-autor">Reseña verificada</div>
-                <p class="resena-texto">${prod.resena}</p>
+
+                <div class="resena-autor">
+                    Reseña verificada
+                </div>
+
+                <p class="resena-texto">
+                    ${prod.resena}
+                </p>
+
             </div>
+
         `;
 
-        document.getElementById("detail-modal-backdrop")?.classList.add("open");
+        document.getElementById("detail-modal-backdrop")
+            ?.classList.add("open");
+
     }
 
     function cerrarDetalle() {
-        document.getElementById("detail-modal-backdrop")?.classList.remove("open");
+        document.getElementById("detail-modal-backdrop")
+            ?.classList.remove("open");
     }
 
     function cerrarDetalleFondo(event) {
@@ -1269,21 +2035,37 @@
         }
     }
 
+    /* FUNCIONES DEL CARRITO */
+
     function agregarAlCarrito(id, nombre, precio) {
+
         if (!carrito[id]) {
-            carrito[id] = { id, nombre, precio, cantidad: 0 };
+            carrito[id] = {
+                id,
+                nombre,
+                precio,
+                cantidad: 0
+            };
         }
+
         carrito[id].cantidad += 1;
+
         renderCarrito();
+
     }
 
     function cambiarCantidad(id, delta) {
+
         if (!carrito[id]) return;
+
         carrito[id].cantidad += delta;
+
         if (carrito[id].cantidad <= 0) {
             delete carrito[id];
         }
+
         renderCarrito();
+
     }
 
     function eliminarProducto(id) {
@@ -1292,17 +2074,27 @@
     }
 
     function vaciarCarrito() {
-        Object.keys(carrito).forEach(key => delete carrito[key]);
+
+        Object.keys(carrito).forEach(
+            key => delete carrito[key]
+        );
+
         renderCarrito();
+
     }
 
     function abrirCarrito() {
+
         renderCarrito();
-        document.getElementById("cart-modal-backdrop")?.classList.add("open");
+
+        document.getElementById("cart-modal-backdrop")
+            ?.classList.add("open");
+
     }
 
     function cerrarCarrito() {
-        document.getElementById("cart-modal-backdrop")?.classList.remove("open");
+        document.getElementById("cart-modal-backdrop")
+            ?.classList.remove("open");
     }
 
     function cerrarCarritoFondo(event) {
@@ -1312,42 +2104,205 @@
     }
 
     function renderCarrito() {
+
         const items = Object.values(carrito);
-        const totalUnidades = items.reduce((acc, item) => acc + item.cantidad, 0);
-        const totalPesos = items.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+
+        const totalUnidades = items.reduce(
+            (acc, item) => acc + item.cantidad,
+            0
+        );
+
+        const totalPesos = items.reduce(
+            (acc, item) =>
+                acc + (item.precio * item.cantidad),
+            0
+        );
 
         const badge = document.getElementById("cart-count");
-        if (badge) badge.textContent = totalUnidades;
 
-        const totalEl = document.getElementById("cart-total-amount");
-        if (totalEl) totalEl.textContent = formatoCOP(totalPesos);
+        if (badge) {
+            badge.textContent = totalUnidades;
+        }
 
-        const container = document.getElementById("cart-items-container");
+        const totalEl =
+            document.getElementById("cart-total-amount");
+
+        if (totalEl) {
+            totalEl.textContent = formatoCOP(totalPesos);
+        }
+
+        const container =
+            document.getElementById("cart-items-container");
+
         if (!container) return;
 
         if (items.length === 0) {
-            container.innerHTML = '<div class="cart-empty">Tu carrito está vacío. Agrega algún producto para ver el total aquí.</div>';
+
+            container.innerHTML = `
+                <div class="cart-empty">
+                    Tu carrito está vacío.
+                    Agrega algún producto para ver el total aquí.
+                </div>
+            `;
+
             return;
+
         }
 
         container.innerHTML = items.map(item => `
+
             <div class="cart-item">
+
                 <div class="cart-item-info">
-                    <div class="cart-item-title">${item.nombre}</div>
-                    <div class="cart-item-sub">${formatoCOP(item.precio)} c/u · Subtotal: ${formatoCOP(item.precio * item.cantidad)}</div>
+
+                    <div class="cart-item-title">
+                        ${item.nombre}
+                    </div>
+
+                    <div class="cart-item-sub">
+
+                        ${formatoCOP(item.precio)} c/u
+
+                        · Subtotal:
+
+                        ${formatoCOP(
+                            item.precio * item.cantidad
+                        )}
+
+                    </div>
+
                 </div>
+
                 <div class="cart-qty-controls">
-                    <button type="button" class="qty-btn" onclick="cambiarCantidad('${item.id}', -1)" aria-label="Quitar uno">−</button>
-                    <span class="qty-val">${item.cantidad}</span>
-                    <button type="button" class="qty-btn" onclick="cambiarCantidad('${item.id}', 1)" aria-label="Añadir uno">+</button>
-                    <button type="button" class="qty-btn remove" onclick="eliminarProducto('${item.id}')" aria-label="Eliminar producto">✕</button>
+
+                    <button
+                        type="button"
+                        class="qty-btn"
+                        onclick="cambiarCantidad('${item.id}', -1)"
+                        aria-label="Quitar uno">
+                        −
+                    </button>
+
+                    <span class="qty-val">
+                        ${item.cantidad}
+                    </span>
+
+                    <button
+                        type="button"
+                        class="qty-btn"
+                        onclick="cambiarCantidad('${item.id}', 1)"
+                        aria-label="Añadir uno">
+                        +
+                    </button>
+
+                    <button
+                        type="button"
+                        class="qty-btn remove"
+                        onclick="eliminarProducto('${item.id}')"
+                        aria-label="Eliminar producto">
+                        ✕
+                    </button>
+
                 </div>
+
             </div>
+
         `).join("");
+
     }
+
+    /* NUEVAS FUNCIONES DEL MENÚ HAMBURGUESA */
+
+    function alternarMenuMovil() {
+
+        const menu = document.getElementById("nav-links");
+
+        const boton =
+            document.getElementById("menu-hamburguesa");
+
+        const abierto = menu.classList.toggle("open");
+
+        boton.classList.toggle("active", abierto);
+
+        boton.setAttribute(
+            "aria-expanded",
+            String(abierto)
+        );
+
+        boton.setAttribute(
+            "aria-label",
+            abierto ? "Cerrar menú" : "Abrir menú"
+        );
+
+    }
+
+    function cerrarMenuMovil() {
+
+        const menu = document.getElementById("nav-links");
+
+        const boton =
+            document.getElementById("menu-hamburguesa");
+
+        menu.classList.remove("open");
+
+        boton.classList.remove("active");
+
+        boton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        boton.setAttribute(
+            "aria-label",
+            "Abrir menú"
+        );
+
+    }
+
+    /* CERRAR MENÚ AL TOCAR FUERA */
+
+    document.addEventListener("click", function(event) {
+
+        const menu = document.getElementById("nav-links");
+
+        const boton =
+            document.getElementById("menu-hamburguesa");
+
+        if (
+            menu.classList.contains("open") &&
+            !menu.contains(event.target) &&
+            !boton.contains(event.target)
+        ) {
+            cerrarMenuMovil();
+        }
+
+    });
+
+    /* CERRAR MENÚ CON ESCAPE */
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            cerrarMenuMovil();
+        }
+
+    });
+
+    /* RESTABLECER MENÚ AL CAMBIAR TAMAÑO */
+
+    window.addEventListener("resize", function() {
+
+        if (window.innerWidth > 680) {
+            cerrarMenuMovil();
+        }
+
+    });
+
+    /* INICIAR TIENDA */
 
     renderProductos();
     renderCarrito();
+
 </script>
 
 </body>
